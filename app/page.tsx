@@ -1,4 +1,5 @@
 import { experience, profile, projects, stack } from "./data";
+import SplashScreen from "./SplashScreen";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -13,7 +14,9 @@ const link = "font-bold text-mark underline underline-offset-4";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
+    <>
+      <SplashScreen />
+      <main className="mx-auto max-w-3xl px-6 py-16">
       <header className="pb-14">
         <p className="text-soft">{profile.name}, {profile.role}</p>
         <h1 className="my-6 text-6xl font-bold leading-none tracking-tight sm:text-8xl">
@@ -53,6 +56,7 @@ export default function Home() {
       <Section title="Education">
         <p>Sunderdeep Engineering College, Ghaziabad</p>
       </Section>
-    </main>
+      </main>
+    </>
   );
 }
