@@ -7,8 +7,10 @@ const SPLASH_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export default function SplashScreen() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playbackRecorded = useRef(false);
   const [visible, setVisible] = useState<boolean | null>(null);
   const [showTitle, setShowTitle] = useState(false);
+  const [videoSource, setVideoSource] = useState<string | null>(null);
 
   useEffect(() => {
     const seenAt = Number(window.localStorage.getItem(SPLASH_STORAGE_KEY));
@@ -18,9 +20,22 @@ export default function SplashScreen() {
       return;
     }
 
-    window.localStorage.setItem(SPLASH_STORAGE_KEY, String(Date.now()));
+    setVideoSource(
+      window.matchMedia("(orientation: portrait)").matches
+        ? "/splash-screen-9-16.mp4"
+        : "/splash-screen-16-9.mp4",
+    );
     setVisible(true);
   }, []);
+
+  const recordPlayback = () => {
+    if (playbackRecorded.current) {
+      return;
+    }
+
+    window.localStorage.setItem(SPLASH_STORAGE_KEY, String(Date.now()));
+    playbackRecorded.current = true;
+  };
 
   const showEndTitle = () => {
     setShowTitle(true);
@@ -41,7 +56,7 @@ export default function SplashScreen() {
     }
   };
 
-  if (!visible) {
+  if (!visible || !videoSource) {
     return null;
   }
 
@@ -54,14 +69,13 @@ export default function SplashScreen() {
         muted
         playsInline
         preload="auto"
+        onPlaying={recordPlayback}
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleEnded}
         onError={dismissSplash}
         aria-label="Ladybug charging intro"
-      >
-        <source media="(orientation: portrait)" src="/splash-screen-9-16.mp4" type="video/mp4" />
-        <source src="/splash-screen-16-9.mp4" type="video/mp4" />
-      </video>
+        src={videoSource}
+      />
 
       {showTitle && (
         <div className="intro-title" aria-label="BUG.KUNAL">
