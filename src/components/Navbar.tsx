@@ -54,12 +54,12 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="ml-auto inline-flex h-[var(--nav-button-height)] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent)] px-[1.3em] text-[length:var(--nav-link-size)] font-bold text-white hover:bg-[var(--accent-hover)] md:ml-0"
+          className="ml-auto hidden h-[var(--nav-button-height)] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent)] px-[1.3em] text-[length:var(--nav-link-size)] font-bold text-white hover:bg-[var(--accent-hover)] md:inline-flex md:ml-0"
         >
           Get in Touch <span aria-hidden="true">→</span>
         </a>
 
-        <details className="relative ml-3 md:hidden">
+        <details className="relative ml-auto md:hidden">
           <summary className="cursor-pointer list-none text-2xl" aria-label="Menu">
             ☰
           </summary>
