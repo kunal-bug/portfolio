@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const SPLASH_STORAGE_KEY = "portfolio-intro-seen-at";
-const SPLASH_COOLDOWN_MS = 0; // 24 hours
+const SPLASH_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export default function SplashScreen() {
   const playbackRecorded = useRef(false);
