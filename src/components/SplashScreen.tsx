@@ -64,10 +64,10 @@ export default function SplashScreen() {
         .splash-title {
           position: absolute;
           z-index: 2;
-          right: clamp(1rem, 3vw, 3rem);
+          right: var(--page-padding);
           top: 50%;
           transform: translateY(-50%);
-          max-width: calc(100vw - clamp(2rem, 6vw, 6rem));
+          max-width: calc(100vw - var(--page-padding) - var(--page-padding));
           color: #fff4cf;
           font-family: "Anton", Impact, sans-serif;
           font-size: clamp(3.25rem, 12vw, 12rem);
@@ -99,7 +99,7 @@ export default function SplashScreen() {
             right: auto;
             top: 75%;
             width: max-content;
-            max-width: calc(100vw - 2rem);
+            max-width: calc(100vw - var(--space-8));
             transform: translate(-50%, -50%);
             font-size: clamp(3.25rem, 17vw, 7.5rem);
             text-align: center;

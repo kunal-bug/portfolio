@@ -1,11 +1,133 @@
 @import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
 @import "tailwindcss";
 
+@theme inline {
+  --font-anton: "Anton", Impact, sans-serif;
+  --spacing: var(--space-1);
+}
+
+:root {
+  --background: #0B0B10;
+  --surface: #14141A;
+  --surface-elevated: #1C1C24;
+  --surface-hover: #25252D;
+  --surface-active: #303039;
+  --overlay: #08080DBF;
+
+  --text-primary: #FFF4CF;
+  --text-secondary: #C5BFAE;
+  --text-muted: #898578;
+  --text-disabled: #55534C;
+  --text-inverse: #0B0B10;
+
+  --primary: #1650E0;
+  --primary-hover: #2862F0;
+  --primary-active: #1042C2;
+  --primary-subtle: #152B60;
+  --primary-border: #244AA0;
+  --primary-text: #FFF4CF;
+
+  --accent: #E2452B;
+  --accent-hover: #F05238;
+  --accent-active: #C93420;
+  --accent-subtle: #481D19;
+  --accent-border: #853126;
+  --accent-text: #FFF4CF;
+
+  --border: #303039;
+  --border-subtle: #22222A;
+  --border-strong: #494953;
+  --input-background: #17171E;
+  --input-border: #3A3A45;
+  --focus-ring: #1650E0;
+
+  --success: #36A878;
+  --success-subtle: #163B2D;
+  --warning: #E8B34A;
+  --warning-subtle: #493719;
+  --error: #E2452B;
+  --error-subtle: #481D19;
+  --info: #4B8DFF;
+  --info-subtle: #172D52;
+
+  --link: #5C8BFF;
+  --link-hover: #8AABFF;
+  --selection: #244AA0;
+  --divider: #272730;
+  --scrollbar: #41414B;
+  --scrollbar-hover: #62626E;
+  --backdrop: #00000099;
+
+  /* SPACING — 4px base scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* PAGE & CONTAINER SIZING */
+  --page-padding: clamp(16px, 5vw, 80px);
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1200px;
+  --container-2xl: 1440px;
+
+  /* COMPONENT SIZING */
+  --navbar-height: 88px;
+  --button-height-sm: 36px;
+  --button-height-md: 44px;
+  --button-height-lg: 52px;
+  --input-height: 48px;
+
+  /* ICON SIZING */
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+
+  /* BORDER RADIUS */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* SECTION SIZING */
+  --section-spacing-sm: 48px;
+  --section-spacing-md: 80px;
+  --section-spacing-lg: 120px;
+
+  /* GRID GAPS */
+  --grid-gap-sm: 16px;
+  --grid-gap-md: 24px;
+  --grid-gap-lg: 32px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 20px;
+    --navbar-height: 72px;
+    --section-spacing-md: 56px;
+    --section-spacing-lg: 80px;
+  }
+}
+
 html,
 body {
   width: 100%;
   min-height: 100vh;
   margin: 0;
+  background-color: var(--background);
   background-image: url("/home-background.webp");
   background-position: center;
   background-repeat: no-repeat;
