@@ -5,50 +5,70 @@ const links = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
+function NavLink({ label, href }: (typeof links)[number]) {
+  const active = href === "#home";
+
+  return (
+    <a
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={`relative py-2 font-bold text-[var(--text-primary)] hover:opacity-80 ${
+        active
+          ? "after:absolute after:inset-x-0 after:bottom-0 after:h-[0.2em] after:bg-[var(--accent)]"
+          : ""
+      }`}
+    >
+      {label}
+    </a>
+  );
+}
+
 export default function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-1 pt-1">
+    <header className="absolute inset-x-0 top-0 z-50">
       <nav
-        className="flex h-[var(--navbar-height)] items-center rounded-[var(--radius-sm)] bg-transparent px-4 sm:px-6"
+        className="flex h-[var(--navbar-height)] items-center px-[var(--page-padding)]"
         aria-label="Main navigation"
       >
-        <a
-          className="flex shrink-0 items-center text-[var(--text-primary)]"
-          href="#home"
-          aria-label="FaultyMe home"
-        >
-          <span className="bg-[var(--accent)] px-1 py-0.5 font-anton text-xl leading-none">
+        <a href="#home" aria-label="FaultyMe home" className="shrink-0">
+          <span className="block bg-[var(--accent)] px-[0.2em] py-[0.18em] font-anton text-[length:var(--nav-logo-size)] leading-none text-[var(--accent-text)]">
             FAULTYME
           </span>
         </a>
-        <span
-          className="ml-4 mr-5 h-5 w-px bg-[var(--accent)]"
-          aria-hidden="true"
-        />
 
-        <div className="hidden h-[var(--navbar-height)] items-center gap-6 sm:flex">
-          {links.map(({ label, href }) => (
-            <a
-              key={href}
-              className={`relative flex h-full items-center text-lg font-semibold transition-colors hover:text-[var(--link-hover)] ${
-                href === "#home"
-                  ? "text-[var(--text-primary)] after:absolute after:inset-x-0 after:bottom-1 after:h-[3px] after:bg-[var(--accent)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-              href={href}
-              aria-current={href === "#home" ? "page" : undefined}
-            >
-              {label}
-            </a>
+        <div className="hidden items-center md:flex">
+          <span
+            className="mx-[1.7vw] h-[var(--nav-button-height)] w-[3px] bg-[var(--accent)]"
+            aria-hidden="true"
+          />
+          <span className="whitespace-nowrap text-[length:var(--nav-label-size)] font-bold tracking-[0.2em]">
+            KUNAL
+          </span>
+        </div>
+
+        <div className="ml-auto mr-[6.5vw] hidden gap-[var(--nav-link-gap)] text-[length:var(--nav-link-size)] md:flex">
+          {links.map((link) => (
+            <NavLink key={link.href} {...link} />
           ))}
         </div>
 
         <a
-          className="ml-auto inline-flex h-[var(--button-height-sm)] items-center gap-1 rounded-[var(--radius-full)] bg-[var(--accent)] px-3 text-base font-semibold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
           href="#contact"
+          className="ml-auto inline-flex h-[var(--nav-button-height)] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent)] px-[1.3em] text-[length:var(--nav-link-size)] font-bold text-white hover:bg-[var(--accent-hover)] md:ml-0"
         >
           Get in Touch <span aria-hidden="true">→</span>
         </a>
+
+        <details className="relative ml-3 md:hidden">
+          <summary className="cursor-pointer list-none text-2xl" aria-label="Menu">
+            ☰
+          </summary>
+          <div className="absolute right-0 mt-3 flex w-40 flex-col items-start gap-2 rounded-lg bg-[var(--surface)] p-4">
+            {links.map((link) => (
+              <NavLink key={link.href} {...link} />
+            ))}
+          </div>
+        </details>
       </nav>
     </header>
   );

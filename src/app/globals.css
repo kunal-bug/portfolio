@@ -1,9 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800&family=Inter:wght@600;700&display=swap");
 @import "tailwindcss";
 
 @theme inline {
   --font-anton: "Anton", Impact, sans-serif;
-  --spacing: var(--space-1);
+  --font-tagline: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
@@ -27,9 +28,9 @@
   --primary-border: #244AA0;
   --primary-text: #FFF4CF;
 
-  --accent: #E2452B;
-  --accent-hover: #F05238;
-  --accent-active: #C93420;
+  --accent: #EE1C25;
+  --accent-hover: #D0141C;
+  --accent-active: #B30F17;
   --accent-subtle: #481D19;
   --accent-border: #853126;
   --accent-text: #FFF4CF;
@@ -58,7 +59,7 @@
   --scrollbar-hover: #62626E;
   --backdrop: #00000099;
 
-  /* SPACING — 4px base scale */
+  /* SPACING - 4px base scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -74,7 +75,7 @@
   --space-32: 128px;
 
   /* PAGE & CONTAINER SIZING */
-  --page-padding: clamp(16px, 5vw, 80px);
+  --page-padding: clamp(16px, 3.4vw, 88px);
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
@@ -82,7 +83,12 @@
   --container-2xl: 1440px;
 
   /* COMPONENT SIZING */
-  --navbar-height: 88px;
+  --navbar-height: clamp(72px, 6.6vw, 144px);
+  --nav-logo-size: clamp(1.25rem, 2.5vw, 3.25rem);
+  --nav-label-size: clamp(0.75rem, 1.6vw, 2rem);
+  --nav-link-size: clamp(0.875rem, 1.45vw, 1.875rem);
+  --nav-link-gap: clamp(20px, 3.4vw, 72px);
+  --nav-button-height: clamp(40px, 3.4vw, 72px);
   --button-height-sm: 36px;
   --button-height-md: 44px;
   --button-height-lg: 52px;
@@ -115,8 +121,6 @@
 
 @media (max-width: 768px) {
   :root {
-    --page-padding: 20px;
-    --navbar-height: 72px;
     --section-spacing-md: 56px;
     --section-spacing-lg: 80px;
   }
@@ -124,13 +128,6 @@
 
 html,
 body {
-  width: 100%;
-  min-height: 100vh;
   margin: 0;
-  background-color: var(--background);
-  background-image: url("/home-background.webp");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+  font-family: var(--font-sans);
 }
